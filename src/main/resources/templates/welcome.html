@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{welcome.title}">Welcome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5" style="max-width: 520px;">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-end mb-3">
+                <a class="btn btn-outline-secondary btn-sm mr-2" th:href="@{/welcome(lang=${'vi'})}">VI</a>
+                <a class="btn btn-outline-secondary btn-sm" th:href="@{/welcome(lang='en')}">EN</a>
+            </div>
+
+            <h3 class="mb-4 text-center" th:text="#{welcome.title}">Welcome</h3>
+
+            <form th:action="@{/welcome}" method="post">
+                <div class="form-group">
+                    <label for="ownerName" th:text="#{welcome.ownerName}">Tên chủ sở hữu</label>
+                    <input id="ownerName" name="ownerName" type="text" class="form-control"
+                           th:placeholder="#{welcome.ownerNamePlaceholder}">
+                </div>
+
+                <div class="text-danger mb-3" th:if="${error}" th:text="${error}"></div>
+
+                <button type="submit" class="btn btn-primary btn-block" th:text="#{welcome.button}">
+                    Vào danh sách
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

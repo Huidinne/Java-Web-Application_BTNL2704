@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{app.title}">Todo App</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0" th:text="#{app.title}">Todo App</h2>
+            <p class="mb-0 text-muted">
+                <span th:text="#{list.owner}">Danh sách của:</span>
+                <strong th:text="${ownerName}">Owner</strong>
+            </p>
+        </div>
+        <div>
+            <a class="btn btn-outline-secondary btn-sm mr-2" th:href="@{/todos(lang='vi')}">VI</a>
+            <a class="btn btn-outline-secondary btn-sm" th:href="@{/todos(lang='en')}">EN</a>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a class="btn btn-primary" th:href="@{/form}" th:text="#{list.add}">Thêm công việc</a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-info" th:text="${message}"></div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="mb-3" th:text="#{list.title}">Danh sách công việc</h5>
+            <table class="table table-bordered">
+                <thead class="thead-dark">
+                <tr>
+                    <th th:text="#{table.id}">ID</th>
+                    <th th:text="#{table.content}">Nội dung</th>
+                    <th th:text="#{table.dueDate}">Hạn</th>
+                    <th th:text="#{table.status}">Trạng thái</th>
+                    <th th:text="#{table.priority}">Ưu tiên</th>
+                    <th th:text="#{table.action}">Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(todos)}">
+                    <td colspan="6" class="text-center text-muted" th:text="#{list.empty}">Chưa có công việc nào</td>
+                </tr>
+                <tr th:each="t : ${todos}">
+                    <td th:text="${t.id}"></td>
+                    <td th:text="${t.content}"></td>
+                    <td th:text="${t.dueDate}"></td>
+                    <td th:switch="${t.status}">
+                        <span th:case="'PENDING'" th:text="#{status.pending}">PENDING</span>
+                        <span th:case="'DONE'" th:text="#{status.done}">DONE</span>
+                    </td>
+                    <td th:switch="${t.priority}">
+                        <span th:case="'LOW'" th:text="#{priority.low}">LOW</span>
+                        <span th:case="'MEDIUM'" th:text="#{priority.medium}">MEDIUM</span>
+                        <span th:case="'HIGH'" th:text="#{priority.high}">HIGH</span>
+                    </td>
+                    <td class="d-flex">
+                        <a class="btn btn-sm btn-warning mr-2" th:href="@{/todos/edit/{id}(id=${t.id})}" th:text="#{button.edit}">Sửa</a>
+                        <form th:action="@{/todos/delete/{id}(id=${t.id})}" method="post"
+                              th:onsubmit="|return confirm('#{message.delete.confirm}');|">
+                            <button type="submit" class="btn btn-sm btn-danger" th:text="#{button.delete}">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
